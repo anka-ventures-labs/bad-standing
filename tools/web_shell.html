@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
+<title>Bad Standing · After Hours</title>
+<link rel="icon" href="index.icon.png">
+<style>
+*{box-sizing:border-box}
+body,#canvas{margin:0;padding:0;border:0;overflow:hidden;touch-action:none;background:#0f0c0c}
+#canvas{display:block;outline:none}
+#status{position:fixed;inset:0;display:grid;place-items:center;background:radial-gradient(ellipse at 50% 35%,#3a1e1a,#140f0f 65%,#0c0908);color:#fbefdb;text-align:center;font:15px system-ui}
+main{width:min(82vw,480px)}
+img{width:54px;height:auto}
+small{display:block;letter-spacing:.28em;color:#e9af65;font-size:12px;margin:22px 0 16px}
+h1{font:normal clamp(40px,8vw,70px)/1 Georgia,serif;letter-spacing:-.04em;margin:0 0 14px}
+#place{font:italic 19px Georgia;color:#e7c6a5;margin:0 0 46px}
+progress{display:block;appearance:none;border:0;height:5px;background:#50372b;width:100%;accent-color:#e8ab60}
+progress::-webkit-progress-bar{background:#50372b}
+progress::-webkit-progress-value{background:#efae5c;transition:width .2s}
+section{margin:12px 0;display:flex;justify-content:space-between;gap:8px;font-variant-numeric:tabular-nums;font-size:14px;color:#dfccb8}
+#count{white-space:nowrap}
+#help{font-size:14px;color:#e4c6ad;min-height:22px}
+button{cursor:pointer;padding:11px 27px;border:1px solid #e3ae72;color:#ffe4bf;background:#37221c;font-weight:600}
+</style>
+</head>
+<body>
+<canvas id="canvas" tabindex="0"></canvas>
+<div id="status">
+<main>
+<img src="index.icon.png" alt="">
+<small id="brand">BAD STANDING</small>
+<h1 id="title">After Hours</h1>
+<p id="place">Ivy Club · Princeton, Fall 2012</p>
+<progress id="bar" value="0" max="1" aria-label="Download progress"></progress>
+<section role="status"><span id="stage">Preparing download…</span><span id="count"></span></section>
+<p id="help"></p>
+<button id="retry" hidden onclick="location.reload()">Try again</button>
+<noscript>Enable JavaScript to play.</noscript>
+</main>
+</div>
+<script>
+'use strict'
+const files=__ASSETS__
+const config=__GODOT_CONFIG__
+const el=id=>document.getElementById(id)
+const query=new URLSearchParams(location.search)
+const ivy=query.has('ivy')
+const data=ivy?files.party:files.lab
+const all=files.engine.parts.concat(data.parts)
+const total=all.reduce((n,p)=>n+p[1],0)
+let done=0, ended=false, watchdog, cache
+if(!ivy){
+  el('brand').textContent='MOTION STUDIES'
+  el('title').textContent=query.has('combat')?'Combat Lab':'Character Lab'
+  el('place').textContent='Bad Standing  /  Wanderlust'
+  document.title=el('title').textContent+' · Motion Studies'
+}
+function statusLine(line){
+  if(ended)return
+  el('stage').textContent=line
+  el('bar').value=done/total
+  el('count').textContent=(done/1e6).toFixed(1)+' / '+(total/1e6).toFixed(1)+' MB'
+}
+function fail(error){
+  if(ended)return
+  ended=true
+  clearTimeout(watchdog)
+  console.error(error)
+  el('stage').textContent='Launch interrupted'
+  el('help').textContent=error.message||String(error)
+  el('retry').hidden=false
+}
+function wait(ms){return new Promise(r=>setTimeout(r,ms))}
+async function valid(bytes,key,n){
+  if(bytes.byteLength!==n)return false
+  const hash=new Uint8Array(await crypto.subtle.digest('SHA-256',bytes))
+  return Array.from(hash,x=>x.toString(16).padStart(2,'0')).join('')===key
+}
+async function download([key,n]){
+  const path='parts/'+key+'.bin'
+  if(cache){
+    try{
+      const match=await cache.match(path)
+      if(match){
+        const cached=await match.arrayBuffer()
+        if(await valid(cached,key,n))return cached
+        await cache.delete(path)
+      }
+    }catch{cache=null}
+  }
+  for(let i=0;i<4 && !ended;i++){
+    const controller=new AbortController()
+    const timer=setTimeout(()=>controller.abort(),20000)
+    try{
+      const response=await fetch(path+(i?'?retry='+i:''),{signal:controller.signal,cache:'no-store'})
+      if(!response.ok)throw Error('HTTP '+response.status)
+      const bytes=await response.arrayBuffer()
+      if(!(await valid(bytes,key,n)))throw Error('Incomplete download')
+      if(cache)cache.put(path,new Response(bytes)).catch(()=>{})
+      return bytes
+    }catch(e){
+      if(i===3)throw Error('A download failed after four attempts. Try again to resume saved parts.')
+      statusLine('Retrying interrupted part…')
+      await wait(350*2**i)
+    }finally{clearTimeout(timer)}
+  }
+  throw Error('Download stopped')
+}
+async function inflate(def,chunks){
+  const stream=new Blob(chunks).stream().pipeThrough(new DecompressionStream('gzip'))
+  const buffer=await new Response(stream).arrayBuffer()
+  if(buffer.byteLength!==def.size)throw Error('Incomplete game data. Please retry.')
+  return buffer
+}
+async function launch(){
+  if(!window.isSecureContext || !window.DecompressionStream)throw Error('Use a recent Chrome or Safari browser over HTTPS or localhost.')
+  const missing=Engine.getMissingFeatures({threads:false})
+  if(missing.length)throw Error(missing.join(' · '))
+  try{cache=await Promise.race([caches.open('motion-parts-v1'),wait(1500)])}catch{}
+  const chunks=[]
+  let next=0
+  const label=ivy?'Downloading Ivy Club':'Downloading motion library'
+  statusLine(label)
+  async function worker(){
+    while(!ended && next<all.length){
+      const i=next++
+      chunks[i]=await download(all[i])
+      done+=chunks[i].byteLength
+      statusLine(label)
+    }
+  }
+  await Promise.all(Array.from({length:5},worker))
+  statusLine('Unpacking game…')
+  watchdog=setTimeout(()=>fail(Error('The game took too long to start. Reload to use saved parts.')),75000)
+  const split=files.engine.parts.length
+  const [wasm,pck]=await Promise.all([inflate(files.engine,chunks.slice(0,split)),inflate(data,chunks.slice(split))])
+  chunks.length=0
+  const ready=new Map([['index.wasm',wasm],['index.pck',pck]])
+  window.bootResource=async file=>{
+    if(!ready.has(file))return fetch(file)
+    return new Response(ready.get(file),{headers:{'Content-Type':file.endsWith('.wasm')?'application/wasm':'application/octet-stream'}})
+  }
+  config.fileSizes['index.pck']=data.size
+  statusLine(ivy?'Opening the club…':'Opening the lab…')
+  await new Promise(r=>requestAnimationFrame(r))
+  await new Engine(config).startGame()
+  ready.clear()
+  clearTimeout(watchdog)
+  ended=true
+  el('status').remove()
+  el('canvas').focus()
+}
+addEventListener('unhandledrejection',e=>fail(e.reason||Error('Unable to start.')))
+const js=document.createElement('script')
+js.src='parts/__ENGINE__.js'
+js.onload=()=>launch().catch(fail)
+js.onerror=()=>fail(Error('Could not load the engine. Please retry.'))
+watchdog=setTimeout(()=>fail(Error('The engine did not respond. Please retry.')),30000)
+js.addEventListener('load',()=>clearTimeout(watchdog))
+document.head.appendChild(js)
+</script>
+</body>
+</html>

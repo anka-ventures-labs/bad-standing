@@ -1,0 +1,1 @@
+Wanderlust applyClip vs AnimationMixer, samples 367 maximum hand error in m 0.000172374240257944 moves [ 'hook', 'body', 'jab', 'cross', 'push' ]

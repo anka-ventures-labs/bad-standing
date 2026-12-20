@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  />
+  <link rel="icon" href="data:," />
+  <title>Motion Studies • Three.js</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      background: #0c1a20;
+      color: #f9f4e8;
+      font: 15px system-ui;
+    }
+    canvas {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+    }
+    header,
+    footer {
+      position: fixed;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      width: 100%;
+      padding: 14px 3%;
+      background: #0b171de8;
+    }
+    header {
+      top: 0;
+    }
+    footer {
+      bottom: 0;
+    }
+    strong {
+      letter-spacing: 1.5px;
+    }
+    a,
+    small {
+      color: #95eed9;
+      text-decoration: none;
+    }
+    a {
+      margin-left: auto;
+    }
+    h1 {
+      font: 32px Georgia;
+      margin: 6px 0 22px;
+    }
+    label {
+      display: grid;
+      gap: 8px;
+      margin: 13px auto;
+    }
+    main {
+      position: absolute;
+      top: 14%;
+      left: 3%;
+      background: #09151bd9;
+      padding: 24px;
+      width: 260px;
+      border-top: 2px solid #93ebd8;
+    }
+    select,
+    button {
+      padding: 10px;
+      border: 0;
+      background: #20343d;
+      color: white;
+      font: inherit;
+      max-width: 100%;
+      min-width: 0;
+    }
+    button {
+      background: #95eed9;
+      color: #0b171d;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    input {
+      accent-color: #95eed9;
+    }
+    #time {
+      flex: 1;
+      min-width: 0;
+    }
+    output {
+      min-width: 70px;
+    }
+    small {
+      font-size: 11px;
+      letter-spacing: 1.2px;
+    }
+    @media (max-width: 800px) {
+      main {
+        top: 52px;
+        display: flex;
+        left: 0;
+        gap: 7px;
+        width: 100%;
+        padding: 8px;
+      }
+      main > small,
+      h1,
+      header small {
+        display: none;
+      }
+      label {
+        min-width: 0;
+        margin: 0;
+        font-size: 11px;
+      }
+      select {
+        padding: 6px;
+      }
+    }
+  </style>
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "./vendor/build/three.module.js",
+        "three/addons/": "./vendor/examples/jsm/"
+      }
+    }
+  </script>
+  <header>
+    <strong>MOTION STUDIES</strong
+    ><small>THREE.JS &nbsp; / &nbsp; WANDERLUST</small
+    ><a id="labs" href="../">Godot labs →</a>
+  </header>
+  <main>
+    <small>SHARED LIBRARY</small>
+    <h1>Character Lab</h1>
+    <label>Performer<select id="actor"></select></label
+    ><label>Collection<select id="group"></select></label
+    ><label>Motion<select id="motion"></select></label>
+    <label
+      ><span
+        ><input id="natural" type="checkbox" checked /> Ease wrists</span
+      ></label
+    >
+    <small id="note">LOADING</small>
+  </main>
+  <footer>
+    <button id="play">Pause</button
+    ><select id="rate" aria-label="Speed">
+      <option value="1">1×</option>
+      <option value=".5">½×</option>
+      <option value=".25">¼×</option></select
+    ><input
+      id="time"
+      aria-label="Timeline"
+      type="range"
+      min="0"
+      max="1"
+      step=".0001"
+      value="0"
+    /><output id="sec">0.00 s</output>
+  </footer>
+  <script type="module" src="./viewer.js"></script>
+</html>

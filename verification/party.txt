@@ -1,0 +1,31 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+PASS live cast and skeleton
+PASS first person
+PASS run on rug
+PASS jump
+PASS land
+PASS talking range
+PASS invite to dance
+FLOOR (-0.692778, 0.0, -8.720343) (0.756024, 0.0, -8.990284)
+PASS follow through arch
+PASS dance together
+PASS pick up drink
+PASS drink
+PASS throw physics prop
+PASS start 1v1
+PASS pause
+at 61 fight 0.53333333333333 100 idle
+PASS parry
+PASS counter
+[1, 0]
+PASS return from win
+PASS 1v2
+PASS dodge
+PASS loss and recovery
+PASS raise a drink with Ray
+PASS one second wind
+PASS physical knockdown reaches rug
+PASS stable wrist scale after extended simulation
+PASS ragdoll released
+25 checks and 0 errors

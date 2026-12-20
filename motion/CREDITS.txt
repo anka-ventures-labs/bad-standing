@@ -1,0 +1,18 @@
+Motion Studies  |  Sources and usage
+
+Microsoft Rocketbox
+Copyright (c) 2020 Microsoft. MIT. The full license is in cast/LICENSE.md.
+https://github.com/microsoft/Microsoft-Rocketbox/tree/0943055db6ec570bcef9f2c8b41c9e5467c808f9
+The 129 social and movement animations were converted to in-place tracks.
+See social.json for individual source files and checksums. See cast/rocketbox.json
+for the original Wanderlust cast, eight existing clips and variant textures.
+
+Carnegie Mellon University Motion Capture Database
+The data used in this project was obtained from mocap.cs.cmu.edu.
+The database was created with funding from NSF EIA-0196217.
+http://mocap.cs.cmu.edu/faqs.php
+"The motion capture data may be copied, modified, or redistributed without permission."
+Subject 14, trials 01, 02, 03. Reoriented and retargeted to Rocketbox, with
+synthesized fingers, sampled at 60 Hz. The guard and single strikes are excerpts
+of the three recordings. Their style labels and contact times are estimates
+by the importer. See boxing.json for details and source identifiers.

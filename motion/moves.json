@@ -1,0 +1,60 @@
+{
+  "hook": {
+    "duration": 0.57,
+    "cue": 0.37,
+    "reach": 1.22,
+    "damage": 19.0,
+    "stamina": 19.0,
+    "takes": [
+      "box1_2134",
+      "box1_3502",
+      "box1_2315"
+    ]
+  },
+  "body": {
+    "duration": 0.48,
+    "cue": 0.36,
+    "reach": 1.2,
+    "damage": 15.0,
+    "stamina": 14.0,
+    "takes": [
+      "box1_1662",
+      "box1_2374",
+      "box1_1613"
+    ]
+  },
+  "jab": {
+    "duration": 0.37,
+    "cue": 0.34,
+    "reach": 1.18,
+    "damage": 11.0,
+    "stamina": 10.0,
+    "takes": [
+      "box1_289",
+      "box1_610",
+      "box1_1837",
+      "box2_754"
+    ]
+  },
+  "cross": {
+    "duration": 0.58,
+    "cue": 0.3,
+    "reach": 1.23,
+    "damage": 24.0,
+    "stamina": 24.0,
+    "takes": [
+      "box1_338",
+      "box1_170",
+      "box1_653",
+      "box1_1880"
+    ]
+  },
+  "push": {
+    "duration": 0.44,
+    "cue": 0.35,
+    "reach": 1.16,
+    "damage": 6.0,
+    "stamina": 14.0,
+    "takes": []
+  }
+}
