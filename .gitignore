@@ -1,0 +1,27 @@
+# Godot editor cache and export secrets
+.godot/
+.import/
+export_credentials.cfg
+*.keystore
+*.p12
+*.pfx
+*.pem
+*.key
+.env
+.env.*
+# Local tooling and OS files
+__pycache__/
+*.py[cod]
+.venv/
+node_modules/
+.DS_Store
+._*
+.vscode/
+.idea/
+# Generated packages
+/builds/
+/web-staging/
+*.app/
+*.pck
+*.wasm
+*.zip

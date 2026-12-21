@@ -2,6 +2,12 @@
 
 A Godot 4.7.2 campus game prototype set at a fictional Ivy Club party in Princeton in fall 2012. Walk through the rooms, talk to guests, dance and challenge one or two opponents. The project includes Character Lab and Combat Lab for testing the same characters and motion system outside the party.
 
+## Vision and concept art
+
+[Game vision](VISION.md) · [Two Thursdays concept book (PDF)](docs/art/Two-Thursdays.pdf) · [Art direction](docs/art/Art-direction.md) · [All mockups and references](docs/art/README.md)
+
+The concept art follows the same students across two Thursday nights. It shows the visual target for the game. The [shared Godot foundation](VISION.md#one-godot-foundation-two-games) section explains what Bad Standing and Wanderlust will build together and what is playable today.
+
 ## Run on macOS
 
 ```sh
@@ -25,7 +31,7 @@ All gameplay assets are tracked here. Developing and playing locally requires no
 | Combat and physical knockdowns | `motion/moves.json`, `thursday/bout.gd`, `thursday/fall.gd` |
 | Verification | `tests/motion.gd`, `tests/night.gd`, [test notes](verification/README.md) |
 
-The intended direction is a shared Godot foundation for free-roam games across settings and eras. The party and labs already share character and combat code. Some of that code still relies on this game's rig, props, sounds and scene layout. Keep location-specific content separate when adapting it to another world.
+The party and labs share character and combat code. Some of that code still relies on this game's rig, props, sounds and scene layout. Keep location-specific content separate when adapting it to another world.
 
 ## Controls
 
